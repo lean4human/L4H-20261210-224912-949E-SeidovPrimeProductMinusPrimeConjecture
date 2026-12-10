@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-224912-949E-SeidovPrimeProductMinusPrimeConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can every positive integer $n$ be written as\n\n$$n=pq-r$$\n\nfor three pairwise distinct primes $p,q,r$?",
+          "title": "Seidov’s conjecture on products of two primes minus a prime",
+          "value": "Asks whether the difference between a product of two distinct primes and a third prime covers all positive integers when the third prime differs from both factors."
+        },
+        "zh": {
+          "statement": "是否每个正整数 $n$ 都能写成\n\n$$n=pq-r$$\n\n其中 $p,q,r$ 是两两不同的素数？",
+          "title": "Seidov 的两个素数之积减去一个素数的猜想",
+          "value": "考察两个不同素数的乘积减去与这两个因子都不同的第三个素数，能否得到任意正整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zak Seidov"
+        ],
+        "locator": "OEIS A100952, COMMENTS, the final comment, signed by Zak Seidov on August 28, 2012",
+        "path": "README.md",
+        "prior_credit": "Zak Seidov proposed the subtraction conjecture. Reinhard Zumkeller authored the OEIS sequence entry in which the comment appears.",
+        "revision": "4253e233b08d79fa6417b6e3dcd18d1ef8782548",
+        "sha256": "8c3062598f3f0418c1927d28986c13a9e3f74dd68e16c845a8e61a75053609f6"
+      },
+      "state": "preparing",
+      "target_digest": "f823b68e57e39109308d57c8674df382d821f9f8e719ae021516f28afd5f3e49"
+    }
+  }
 }
