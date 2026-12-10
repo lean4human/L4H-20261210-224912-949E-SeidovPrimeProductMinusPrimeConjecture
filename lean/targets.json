@@ -24,6 +24,30 @@
           "value": "考察两个不同素数的乘积减去与这两个因子都不同的第三个素数，能否得到任意正整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The premise includes one and excludes zero. The prime witnesses are all at least two. A witness equality forces the product to exceed the subtracted prime.",
+        "correspondence": {
+          "conclusion": "Every positive input has witnesses satisfying primality, pairwise distinctness, and the equality in which the third prime is subtracted from the product of the first two.",
+          "correspondence": "Adding the subtracted prime to both sides gives exactly the Lean equality. In the reverse direction, the positive input puts the product strictly above the subtracted prime.",
+          "definitions": "Mathlib Nat.Prime specifies primality on natural numbers. The three inequalities express pairwise distinctness of the witnesses.",
+          "hypotheses": "The input must be a strictly positive natural number. The three primality predicates and three inequalities constrain its existential witnesses.",
+          "reviewer": "site-review-6xJu1cYLybqgJVybGy9NcGjiczQpYbarqGZBvbz0wG0",
+          "scope": "The frozen proposition states Seidov’s full 2012 conjecture. A proof establishes the universal assertion, while a counterexample would exhibit a positive integer lacking every admissible representation.",
+          "source_statement": "In the final signed comment of OEIS A100952, Seidov conjectures that every positive integer is the product of two primes minus a third prime, with all three primes distinct."
+        },
+        "dependencies": "The target uses Mathlib natural-number primality and ordinary natural-number arithmetic and order. The fixed TrureTuring declaration concerns the separate Vos Post conjecture.",
+        "domains": "The input and the three witnesses range over natural numbers. The strict positivity condition identifies the positive integers within that domain.",
+        "evidence": {
+          "audit_sha256": "8facd10cf699e933fb44e5d6f8768660857f12c3b9a698bf2876d53fa0bae875",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a498b0c02ae67ec2a5c98ff022856c18f02f874f7603e99ea87c188716c31d59"
+        },
+        "nonvacuity": "The input one satisfies the premise. The primes two, seven, and thirteen give an instance satisfying every witness condition for that input.",
+        "preparer": "site-publication-4253e233b08d79fa6417b6e3dcd18d1ef8782548",
+        "reviewer": "site-review-6xJu1cYLybqgJVybGy9NcGjiczQpYbarqGZBvbz0wG0",
+        "source_sha256": "8c3062598f3f0418c1927d28986c13a9e3f74dd68e16c845a8e61a75053609f6",
+        "target_digest": "f823b68e57e39109308d57c8674df382d821f9f8e719ae021516f28afd5f3e49"
+      },
       "source": {
         "authors": [
           "Zak Seidov"
@@ -34,7 +58,7 @@
         "revision": "4253e233b08d79fa6417b6e3dcd18d1ef8782548",
         "sha256": "8c3062598f3f0418c1927d28986c13a9e3f74dd68e16c845a8e61a75053609f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f823b68e57e39109308d57c8674df382d821f9f8e719ae021516f28afd5f3e49"
     }
   }
