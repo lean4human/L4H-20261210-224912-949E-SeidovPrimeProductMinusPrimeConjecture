@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One is the least input in scope. Zero fails the positivity premise, and the natural-number domain excludes negative inputs.",
+      "clause": "positive-natural-domain",
+      "conclusion": "Each positive input must admit witnesses satisfying the prime predicates, the pairwise inequalities, and the product and subtraction identity.",
+      "definitions": "The positive integers are exactly the natural numbers strictly greater than zero. The three prime witnesses belong to the natural numbers.",
+      "dependencies": "Lean supplies natural numbers and their strict order. The imported Mathlib module supplies natural-number primality.",
+      "hypotheses": "The premise on the input is strict positivity. The source places primality and distinctness on the three witnesses under the existential quantifier.",
+      "nonvacuity": "The premise holds for one, where the primes two, seven, and thirteen give the required product minus the third prime.",
+      "quantifiers": "Every positive integer is represented by a universal quantifier over natural numbers with a strict positivity premise, followed by an existential quantifier.",
+      "scope_and_credit": "The universal positive-input domain is explicit in Zak Seidov’s signed 2012 OEIS A100952 comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one fail primality. The prime two can serve as a witness subject to the distinctness conditions.",
+      "clause": "prime-witnesses",
+      "conclusion": "The product takes the first and second witnesses as its prime factors. The third prime witness is the subtrahend in the source identity.",
+      "definitions": "The imported Nat.Prime predicate specifies primality independently for each of the two factors and for the number to subtract.",
+      "dependencies": "Mathlib.Data.Nat.Prime.Basic provides the natural-number primality predicate used directly in the target.",
+      "hypotheses": "All three witnesses must satisfy primality and the distinctness conditions for the same positive input.",
+      "nonvacuity": "For input one, the numbers two, seven, and thirteen all satisfy the witness primality predicates and the identity.",
+      "quantifiers": "For each fixed positive natural number the existential quantifier chooses three natural numbers. The witnesses may depend on the input.",
+      "scope_and_credit": "The requirement for three prime witnesses appears in the final comment signed by Zak Seidov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjunction excludes equal factors and excludes either factor being reused as the subtracted prime.",
+      "clause": "pairwise-distinct",
+      "conclusion": "The triple witnessing the representation satisfies all three inequalities at once, as required by the distinct primes condition.",
+      "definitions": "Pairwise distinctness means the first witness differs from the second and third, and the second differs from the third.",
+      "dependencies": "The inequalities use the ordinary Lean disequality relation on natural numbers and require no external representation theorem.",
+      "hypotheses": "Each of the three inequalities restricts the chosen witnesses, so both factors differ and the subtracted prime differs from both.",
+      "nonvacuity": "The primes two, seven, and thirteen satisfy all three inequalities and give a representation of one.",
+      "quantifiers": "The constraints on distinctness are conjoined within the same existential scope as the three primality predicates.",
+      "scope_and_credit": "The phrase distinct primes in Zak Seidov’s signed comment applies jointly to the two factors and the subtracted prime.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive input forces the product to exceed the subtrahend in the Lean equality, so the original difference is positive and natural-number subtraction is exact.",
+      "clause": "subtraction-identity",
+      "conclusion": "Adding the third prime to the input gives the product of the first two primes. This is equivalent to Seidov’s stated difference identity.",
+      "definitions": "Juxtaposition in the manuscript means multiplication. The first two primes form the product, and the third prime is subtracted.",
+      "dependencies": "Ordinary addition, multiplication, order, and cancellation on natural numbers suffice to compare both forms of the equality.",
+      "hypotheses": "Strict positivity constrains the input. The three primality predicates, the three inequalities, and the equality constrain the same witnesses.",
+      "nonvacuity": "Two times seven minus thirteen equals one, which also satisfies the equivalent equality with thirteen added to one.",
+      "quantifiers": "The equality holds for the witnesses selected by the existential quantifier for the given positive input.",
+      "scope_and_credit": "The subtraction equation appears in Seidov’s conjecture. The neighboring Vos Post conjecture asks for eventual log-bounded additive representations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a498b0c02ae67ec2a5c98ff022856c18f02f874f7603e99ea87c188716c31d59",
+  "repository": "lean4human/L4H-20261210-224912-949E-SeidovPrimeProductMinusPrimeConjecture",
+  "reviewer_operation": "site-review-6xJu1cYLybqgJVybGy9NcGjiczQpYbarqGZBvbz0wG0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Zak Seidov’s signed comment of August 28, 2012 gives a complete one-sentence conjecture. The four audit clauses account for every positive input, existence of three primes, every pairwise inequality, and the subtraction equation. The equivalent addition equation preserves the full positive-integer domain and the affirmative direction. The neighboring additive conjectures have their own statements.",
+  "source_digest": "8c3062598f3f0418c1927d28986c13a9e3f74dd68e16c845a8e61a75053609f6",
+  "target_id": "proposition"
+}

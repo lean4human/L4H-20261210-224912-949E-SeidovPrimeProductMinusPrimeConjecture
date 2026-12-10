@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $n,p,q,r$ are natural numbers with $n>0$",
+      "id": "positive-natural-domain",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ∃ p q r : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for three pairwise distinct primes $p,q,r$?",
+      "id": "prime-witnesses",
+      "lean_fragment": "∃ p q r : ℕ,\n      Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise distinct means $p\\ne q$, $p\\ne r$, and $q\\ne r$.",
+      "id": "pairwise-distinct",
+      "lean_fragment": "p ≠ q ∧ p ≠ r ∧ q ≠ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can every positive integer $n$ be written as\n\n$$n=pq-r$$\n\nfor three pairwise distinct primes $p,q,r$?",
+      "id": "subtraction-identity",
+      "lean_fragment": "p ≠ q ∧ p ≠ r ∧ q ≠ r ∧ n + r = p * q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4253e233b08d79fa6417b6e3dcd18d1ef8782548",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target asks for three pairwise distinct natural primes for each positive integer. Adding the third prime to the given integer must give the product of the first two. This expresses Seidov’s subtraction identity over the natural numbers.",
+      "credit": "Zak Seidov proposed the conjecture in his signed comment of August 28, 2012, on OEIS A100952. Reinhard Zumkeller authored the sequence entry.",
+      "motivation": "The OEIS entry studies representations that add a prime to a product of two primes. Seidov asks whether subtracting a prime yields a representation of every positive integer when the three primes are pairwise distinct.",
+      "statement": "Can every positive integer $n$ be written as\n\n$$n=pq-r$$\n\nfor three pairwise distinct primes $p,q,r$?",
+      "title": "Seidov’s conjecture on products of two primes minus a prime"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正整数要求存在三个两两不同的自然数素数。给定整数加上第三个素数等于前两个素数的乘积，从而在自然数域中表达原文的减法等式。",
+      "credit": "Zak Seidov 在 OEIS A100952 的 2012 年 8 月 28 日署名评论中提出这个猜想。数列条目由 Reinhard Zumkeller 撰写。",
+      "motivation": "该数列条目讨论一个素数与两个素数乘积的加法表示。Seidov 考察减法情形，询问任意正整数能否写成两个素数的乘积减去第三个素数，并要求三个素数两两不同。",
+      "statement": "是否每个正整数 $n$ 都能写成\n\n$$n=pq-r$$\n\n其中 $p,q,r$ 是两两不同的素数？",
+      "title": "Seidov 的两个素数之积减去一个素数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224912-949E-SeidovPrimeProductMinusPrimeConjecture",
+  "review_scope": {
+    "boundary_cases": "The premise includes one and excludes zero. The prime witnesses are all at least two. A witness equality forces the product to exceed the subtracted prime.",
+    "correspondence": {
+      "conclusion": "Every positive input has witnesses satisfying primality, pairwise distinctness, and the equality in which the third prime is subtracted from the product of the first two.",
+      "correspondence": "Adding the subtracted prime to both sides gives exactly the Lean equality. In the reverse direction, the positive input puts the product strictly above the subtracted prime.",
+      "definitions": "Mathlib Nat.Prime specifies primality on natural numbers. The three inequalities express pairwise distinctness of the witnesses.",
+      "hypotheses": "The input must be a strictly positive natural number. The three primality predicates and three inequalities constrain its existential witnesses.",
+      "reviewer": "site-review-6xJu1cYLybqgJVybGy9NcGjiczQpYbarqGZBvbz0wG0",
+      "scope": "The frozen proposition states Seidov’s full 2012 conjecture. A proof establishes the universal assertion, while a counterexample would exhibit a positive integer lacking every admissible representation.",
+      "source_statement": "In the final signed comment of OEIS A100952, Seidov conjectures that every positive integer is the product of two primes minus a third prime, with all three primes distinct."
+    },
+    "dependencies": "The target uses Mathlib natural-number primality and ordinary natural-number arithmetic and order. The fixed TrureTuring declaration concerns the separate Vos Post conjecture.",
+    "domains": "The input and the three witnesses range over natural numbers. The strict positivity condition identifies the positive integers within that domain.",
+    "nonvacuity": "The input one satisfies the premise. The primes two, seven, and thirteen give an instance satisfying every witness condition for that input.",
+    "preparer": "site-publication-4253e233b08d79fa6417b6e3dcd18d1ef8782548",
+    "reviewer": "site-review-6xJu1cYLybqgJVybGy9NcGjiczQpYbarqGZBvbz0wG0",
+    "source_sha256": "8c3062598f3f0418c1927d28986c13a9e3f74dd68e16c845a8e61a75053609f6",
+    "target_digest": "f823b68e57e39109308d57c8674df382d821f9f8e719ae021516f28afd5f3e49"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zak Seidov"
+    ],
+    "locator": "OEIS A100952, COMMENTS, the final comment, signed by Zak Seidov on August 28, 2012",
+    "path": "README.md",
+    "prior_credit": "Zak Seidov proposed the subtraction conjecture. Reinhard Zumkeller authored the OEIS sequence entry in which the comment appears.",
+    "revision": "4253e233b08d79fa6417b6e3dcd18d1ef8782548",
+    "sha256": "8c3062598f3f0418c1927d28986c13a9e3f74dd68e16c845a8e61a75053609f6"
+  },
+  "source_digest": "8c3062598f3f0418c1927d28986c13a9e3f74dd68e16c845a8e61a75053609f6",
+  "sources": {
+    "README.md": {
+      "sha256": "8c3062598f3f0418c1927d28986c13a9e3f74dd68e16c845a8e61a75053609f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∃ p q r : ℕ,\n      Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧\n        p ≠ q ∧ p ≠ r ∧ q ≠ r ∧ n + r = p * q\n",
+    "state": "preparing",
+    "target_digest": "f823b68e57e39109308d57c8674df382d821f9f8e719ae021516f28afd5f3e49"
+  },
+  "target_id": "proposition"
+}
